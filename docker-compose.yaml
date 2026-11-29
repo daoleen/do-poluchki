@@ -32,10 +32,16 @@ services:
       KC_HOSTNAME_STRICT: "false"
 #      KC_HOSTNAME: dopoluchki.howto.org
 #      KC_PROXY_HEADERS: xforwarded   # только если TLS-прокси шлёт X-Forwarded-*
+
+      # Важно для разработки — отключаем кэш тем, чтобы видеть изменения без пересборки
+      KC_SPI_THEME_STATIC_MAX_AGE: "0"
+      KC_SPI_THEME_CACHE_THEMES: "false"
+      KC_SPI_THEME_CACHE_TEMPLATES: "false"
     ports:
       - "8001:8080"
     volumes:
       - ./.data/keycloak:/opt/keycloak/data
+      - ./docker/keycloak/themes:/opt/keycloak/themes
     depends_on:
       postgres:
         condition: service_healthy
