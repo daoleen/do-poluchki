@@ -13,7 +13,8 @@ final class UserPrincipal implements UserInterface {
     private readonly string $name;
     private readonly string $email;
     private readonly string $username;
-    private readonly string $avatarId;
+    private readonly ?string $avatarId;
+    private readonly ?string $gender;
     private readonly array $roles;
 
 
@@ -24,10 +25,11 @@ final class UserPrincipal implements UserInterface {
      * @param string $email адрес электронной почты
      * @param string $username имя пользователя
      * @param string $avatarId id аватарки
+     * @param string $gender пол
      * @param array $roles роли пользователя
      */
     public function __construct(int $userId, string $sub, string $name, string $email, string $username,
-        string $avatarId, array $roles)
+        ?string $avatarId, ?string $gender, array $roles)
     {
         $this->userId = $userId;
         $this->sub = $sub;
@@ -35,6 +37,7 @@ final class UserPrincipal implements UserInterface {
         $this->email = $email;
         $this->username = $username;
         $this->avatarId = $avatarId;
+        $this->gender = $gender;
         $this->roles = $roles;
     }
 
@@ -66,6 +69,11 @@ final class UserPrincipal implements UserInterface {
 
     public function getAvatarId(): string {
         return $this->avatarId;
+    }
+
+
+    public function getGender(): string {
+        return $this->gender;
     }
 
 

@@ -65,7 +65,7 @@ class ExceptionListener {
         if ($ex instanceof HttpExceptionInterface) {
             $error = null;
 
-            if (401 === $ex->getStatusCode()) {
+            if (401 === $ex->getStatusCode() || 403 === $ex->getStatusCode()) {
                 $this->logger->warning($ex->getMessage());
                 $error = new ErrorDTO("error.user.unauthorized.forbidden", $ex->getMessage());
             } else {

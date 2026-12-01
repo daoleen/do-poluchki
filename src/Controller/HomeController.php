@@ -6,7 +6,6 @@ namespace App\Controller;
 
 
 use App\Annotation\ROLE_ADMIN;
-use App\Annotation\ROLE_USER;
 use App\Security\UserPrincipal;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

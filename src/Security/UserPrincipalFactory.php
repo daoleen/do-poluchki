@@ -19,7 +19,8 @@ final class UserPrincipalFactory {
         }
 
         return new UserPrincipal($userId, $sub, $claims['given_name'] ?? null, $claims['email'] ?? null,
-            $claims['preferred_username'], $claims['avatar_id'] ?? null, $roles);
+            $claims['preferred_username'], $claims['avatar_id'] ?? null, $claims['gender'] ?? null,
+            $roles);
     }
 
 }
